@@ -1,0 +1,112 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --color-navy-50: #f0f4fa;
+  --color-navy-100: #dbe4f1;
+  --color-navy-200: #b6c7e0;
+  --color-navy-300: #8aa3c8;
+  --color-navy-400: #5b7aa8;
+  --color-navy-500: #3d5c8c;
+  --color-navy-600: #2c4670;
+  --color-navy-700: #1f3457;
+  --color-navy-800: #142642;
+  --color-navy-900: #0b1f3a;
+  --color-navy-950: #071428;
+}
+
+@layer base {
+  html,
+  body {
+    @apply bg-slate-50 text-slate-800 antialiased;
+  }
+  /* Tabular numerals keep money columns aligned */
+  .num {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-xl border border-slate-200 bg-white shadow-sm;
+  }
+  .btn,
+  .btn-primary,
+  .btn-navy,
+  .btn-secondary,
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition
+      focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-600 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply bg-teal-600 text-white hover:bg-teal-700;
+  }
+  .btn-navy {
+    @apply bg-navy-900 text-white hover:bg-navy-800;
+  }
+  .btn-secondary {
+    @apply border border-slate-300 bg-white text-slate-700 hover:bg-slate-50;
+  }
+  .btn-danger {
+    @apply border border-red-200 bg-white text-red-600 hover:bg-red-50;
+  }
+  .btn-sm {
+    @apply px-3 py-1.5 text-xs;
+  }
+  .label {
+    @apply mb-1 block text-xs font-semibold tracking-wide text-slate-600 uppercase;
+  }
+  .input {
+    @apply block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-800 placeholder:text-slate-400
+      focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20 focus:outline-none disabled:bg-slate-100;
+  }
+  .input.ng-invalid.ng-touched {
+    @apply border-red-400 focus:border-red-500 focus:ring-red-500/20;
+  }
+  .field-error {
+    @apply mt-1 text-xs text-red-600;
+  }
+  .table {
+    @apply w-full text-left text-sm;
+  }
+  .table thead th {
+    @apply border-b border-slate-200 bg-slate-50 px-4 py-3 text-xs font-semibold tracking-wide text-slate-500 uppercase;
+  }
+  .table tbody td {
+    @apply border-b border-slate-100 px-4 py-3;
+  }
+  .table tbody tr:hover {
+    @apply bg-slate-50/70;
+  }
+  .page-title {
+    @apply text-2xl font-semibold tracking-tight text-navy-900;
+  }
+  .page-sub {
+    @apply mt-1 text-sm text-slate-500;
+  }
+}
+
+/* Print: show only the invoice sheet, at A4 */
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+  html,
+  body {
+    background: #fff !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-area {
+    margin: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    border: 0 !important;
+  }
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
