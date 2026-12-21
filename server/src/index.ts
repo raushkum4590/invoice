@@ -7,7 +7,8 @@ import express, { type Express } from 'express';
  */
 let app: Express;
 try {
-  ({ app } = await import('./app.js'));
+  // Not named app.ts on purpose: Vercel's Express preset auto-picks src/app.ts as the entry.
+  ({ app } = await import('./create-app.js'));
 } catch (err) {
   if (!process.env.VERCEL) throw err;
   console.error('[startup] API failed to start:', err);
@@ -22,7 +23,7 @@ try {
 if (!process.env.VERCEL) {
   const { env } = await import('./config/env.js');
   const { pool } = await import('./db/index.js');
-  const { hasClient } = await import('./app.js');
+  const { hasClient } = await import('./create-app.js');
 
   const server = app.listen(env.PORT, () => {
     console.log(`API:  http://localhost:${env.PORT}/api`);
