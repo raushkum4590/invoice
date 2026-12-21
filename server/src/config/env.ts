@@ -20,9 +20,9 @@ const schema = z.object({
 
 const parsed = schema.safeParse(process.env);
 if (!parsed.success) {
-  console.error('Invalid environment configuration:');
-  for (const issue of parsed.error.issues) console.error(`  ${issue.path.join('.')}: ${issue.message}`);
-  process.exit(1);
+  // Names and rules only, never values. Thrown (not process.exit) so Vercel can report it.
+  const problems = parsed.error.issues.map((i) => `${i.path.join('.')}: ${i.message}`);
+  throw new Error(`Invalid environment configuration — ${problems.join('; ')}`);
 }
 
 export const env = {
