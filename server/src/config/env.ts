@@ -12,6 +12,10 @@ const schema = z.object({
   PORT: z.coerce.number().int().positive().default(4000),
   CORS_ORIGIN: z.string().default('http://localhost:4200'),
   NODE_ENV: z.enum(['development', 'production', 'test']).default('development'),
+  // Single-owner login. The API refuses to start without these, so it is never left open.
+  AUTH_EMAIL: z.string().trim().toLowerCase().email('AUTH_EMAIL must be the email you sign in with'),
+  AUTH_PASSWORD: z.string().min(10, 'AUTH_PASSWORD must be at least 10 characters'),
+  SESSION_SECRET: z.string().min(32, 'SESSION_SECRET must be at least 32 random characters'),
 });
 
 const parsed = schema.safeParse(process.env);

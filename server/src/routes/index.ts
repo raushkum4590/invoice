@@ -1,4 +1,6 @@
 import { Router } from 'express';
+import { requireAuth } from '../lib/auth.js';
+import { authRouter } from './auth.routes.js';
 import { clientsRouter } from './clients.routes.js';
 import { expensesRouter } from './expenses.routes.js';
 import { invoicesRouter, paymentsRouter } from './invoices.routes.js';
@@ -11,6 +13,10 @@ export const api = Router();
 api.get('/health', (_req, res) => {
   res.json({ ok: true });
 });
+api.use('/auth', authRouter);
+
+// Everything below requires a signed-in session.
+api.use(requireAuth);
 api.use('/settings', settingsRouter);
 api.use('/clients', clientsRouter);
 api.use('/services', servicesRouter);

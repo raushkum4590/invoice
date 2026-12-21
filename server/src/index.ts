@@ -12,6 +12,8 @@ import { api } from './routes/index.js';
 const app = express();
 
 app.disable('x-powered-by');
+// Behind Vercel's proxy, so req.ip (used to rate-limit sign-ins) is the real client IP.
+if (process.env.VERCEL) app.set('trust proxy', 1);
 app.use(
   helmet({
     contentSecurityPolicy: {

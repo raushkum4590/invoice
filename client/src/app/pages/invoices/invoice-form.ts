@@ -285,7 +285,10 @@ export class InvoiceFormPage implements OnInit {
           takeUntilDestroyed(this.destroyRef),
         )
         .subscribe((r) => this.nextNumber.set(r.invoiceNumber));
-      this.api.nextInvoiceNumber(this.form.controls.issueDate.value).subscribe((r) => this.nextNumber.set(r.invoiceNumber));
+      this.api.nextInvoiceNumber(this.form.controls.issueDate.value).subscribe({
+        next: (r) => this.nextNumber.set(r.invoiceNumber),
+        error: () => this.nextNumber.set(''),
+      });
     }
   }
 

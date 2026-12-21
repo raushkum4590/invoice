@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { filter } from 'rxjs';
+import { AuthService } from '../core/auth.service';
 import { ToastService } from '../core/toast.service';
 import { Icon } from '../shared/icon';
 
@@ -41,8 +42,17 @@ interface NavItem {
             </a>
           }
         </nav>
-        <div class="border-t border-white/10 p-4">
+        <div class="space-y-3 border-t border-white/10 p-4">
           <a routerLink="/invoices/new" class="btn-primary w-full"><app-icon name="plus" [size]="16" /> New invoice</a>
+          <div class="flex items-center gap-2">
+            <p class="min-w-0 flex-1 truncate text-xs text-navy-300" [title]="auth.user() ?? ''">{{ auth.user() }}</p>
+            <button
+              class="flex items-center gap-1.5 rounded-lg px-2 py-1.5 text-xs font-medium text-navy-200 hover:bg-white/5 hover:text-white"
+              (click)="auth.logout()"
+            >
+              <app-icon name="logout" [size]="14" /> Sign out
+            </button>
+          </div>
         </div>
       </aside>
 
@@ -83,6 +93,7 @@ interface NavItem {
 })
 export class Shell {
   protected readonly toast = inject(ToastService);
+  protected readonly auth = inject(AuthService);
   protected readonly menuOpen = signal(false);
   protected readonly nav: NavItem[] = [
     { path: '/', label: 'Dashboard', icon: 'dashboard' },

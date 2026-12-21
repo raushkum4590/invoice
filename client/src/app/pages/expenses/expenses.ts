@@ -184,7 +184,8 @@ export class ExpensesPage {
   }
 
   private load() {
-    this.api.expenseCategories().subscribe((c) => this.categories.set(c));
+    // Only feeds the category suggestions; a failure here shows up via listExpenses below.
+    this.api.expenseCategories().subscribe({ next: (c) => this.categories.set(c), error: () => this.categories.set([]) });
     this.api.listExpenses({ q: this.q, category: this.category, from: this.from, to: this.to }).subscribe({
       next: (r) => {
         this.rows.set(r);

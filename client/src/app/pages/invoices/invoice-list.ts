@@ -103,7 +103,8 @@ export class InvoiceListPage {
   );
 
   constructor() {
-    this.api.listClients().subscribe((c) => this.clients.set(c));
+    // Only feeds the client filter; a failure here shows up via load() below.
+    this.api.listClients().subscribe({ next: (c) => this.clients.set(c), error: () => this.clients.set([]) });
     this.load();
   }
 
