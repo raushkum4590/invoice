@@ -40,11 +40,24 @@ export function monthLabel(ym: string): string {
 
 /** Extract a readable message from an API error response. */
 export function apiError(err: unknown): string {
-  const e = err as { error?: { error?: string; details?: { path: string; message: string }[] }; message?: string; status?: number };
+  const e = err as { error?: unknown; message?: string; status?: number };
   if (e?.status === 0) return 'Cannot reach the server. Is the API running?';
-  const body = e?.error;
-  if (body?.details?.length) return `${body.error}: ${body.details.map((d) => `${d.path} – ${d.message}`).join('; ')}`;
-  return body?.error ?? e?.message ?? 'Something went wrong';
+  const body = e?.error as { error?: unknown; details?: { path: string; message: string }[] } | string | null | undefined;
+  if (body && typeof body === 'object') {
+    // Our API: { error: string, details?: [...] }
+    if (typeof body.error === 'string') {
+      if (body.details?.length) return `${body.error}: ${body.details.map((d) => `${d.path} – ${d.message}`).join('; ')}`;
+      return body.error;
+    }
+    // Platform errors (e.g. Vercel when the function crashes): { error: { code, message } }
+    if (body.error && typeof body.error === 'object') {
+      const { code, message } = body.error as { code?: unknown; message?: unknown };
+      const text = [typeof message === 'string' ? message : null, typeof code === 'string' ? `(${code})` : null].filter(Boolean).join(' ');
+      if (text) return `Server error: ${text}`;
+    }
+  }
+  if (e?.status && e.status >= 500) return `Server error (${e.status}). Check the API logs.`;
+  return e?.message ?? 'Something went wrong';
 }
 
 /** Convert '' to null for optional text fields before sending. */
