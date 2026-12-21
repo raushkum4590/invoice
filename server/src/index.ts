@@ -47,13 +47,18 @@ if (hasClient) {
 
 app.use(errorHandler);
 
-const server = app.listen(env.PORT, () => {
-  console.log(`API:  http://localhost:${env.PORT}/api`);
-  if (hasClient) console.log(`App:  http://localhost:${env.PORT}`);
-});
+// On Vercel the platform invokes the exported app per request; only listen when run directly.
+if (!process.env.VERCEL) {
+  const server = app.listen(env.PORT, () => {
+    console.log(`API:  http://localhost:${env.PORT}/api`);
+    if (hasClient) console.log(`App:  http://localhost:${env.PORT}`);
+  });
 
-const shutdown = () => {
-  server.close(() => void pool.end().then(() => process.exit(0)));
-};
-process.on('SIGINT', shutdown);
-process.on('SIGTERM', shutdown);
+  const shutdown = () => {
+    server.close(() => void pool.end().then(() => process.exit(0)));
+  };
+  process.on('SIGINT', shutdown);
+  process.on('SIGTERM', shutdown);
+}
+
+export default app;
